@@ -216,9 +216,10 @@ def main():
     args = ap.parse_args()
 
     offset = 0.0
+    paused, paused_at = False, 0.0
 
     def jump(sec):
-        now = time.time() * 1000
+        now = paused_at if paused else time.time() * 1000
         y = time.localtime((now + offset) / 1000).tm_year
         return new_year_ms(y + 1) - sec * 1000 - now
 
@@ -243,7 +244,7 @@ def main():
     except (ImportError, OSError, ValueError):
         termios = None
     sys.stdout.write('\x1b[?1049h\x1b[?25l')
-    paused, paused_at, last_mode, bursts = False, 0.0, '', 0
+    last_mode, bursts = '', 0
     last_t = time.monotonic()
     try:
         while True:
