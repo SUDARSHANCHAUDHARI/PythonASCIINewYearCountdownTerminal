@@ -14,6 +14,7 @@ One Python file, standard library only. Each frame is drawn with 24-bit ANSI col
 
 - Counts down to midnight on 1 January in your local time, then rolls on to the next year.
 - Big block digits for days, hours, minutes and seconds over a starry night skyline.
+- On a tall, narrow terminal the days countdown is drawn on two rows so the digits stay big.
 - The last ten seconds count down one big number at a time.
 - At zero: "HAPPY NEW YEAR" with the new year and a confetti burst.
 

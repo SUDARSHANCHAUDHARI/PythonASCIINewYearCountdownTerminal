@@ -138,6 +138,57 @@ class KeyTests(unittest.TestCase):
         self.assertIsNone(self.keys_for(b''))
 
 
+class Recorder:
+    def __init__(self):
+        self.calls = []
+
+    def rect(self, x, y, w, h, c):
+        self.calls.append((x, y, w, h, *c))
+
+
+class SimTests(unittest.TestCase):
+    """Rectangle counts produced by the three.js page's SIM block for the same scenes (t = 3.3)."""
+
+    def count_rects(self, ph, W, H):
+        confetti = []
+        if ph['mode'] == 'party':
+            cd.spawn_confetti(confetti, 1)
+            for _ in range(20):
+                cd.step_confetti(confetti, 0.05)
+        rec = Recorder()
+        cd.draw_scene(rec, W, H, cd.make_city(), ph, 3.3, confetti)
+        return len(rec.calls), rec
+
+    def test_matches_the_web_page(self):
+        days = 12 * 86400 + 3 * 3600 + 14 * 60 + 15
+        cases = [
+            ({'mode': 'count', 'year': 2027, 'left': days, 'pop': 0}, 130, 284, 683),
+            ({'mode': 'count', 'year': 2027, 'left': days, 'pop': 0}, 220, 100, 595),
+            ({'mode': 'count', 'year': 2027, 'left': 3 * 3600 + 14 * 60 + 15, 'pop': 0}, 130, 284, 659),
+            ({'mode': 'count', 'year': 2027, 'left': 364 * 86400 + 86399, 'pop': 0}, 60, 100, 619),
+            ({'mode': 'final', 'year': 2027, 'left': 7, 'pop': 0.4}, 130, 284, 519),
+            ({'mode': 'party', 'year': 2027, 'since': 12}, 130, 284, 997),
+        ]
+        for ph, W, H, want in cases:
+            with self.subTest(mode=ph['mode'], size=(W, H)):
+                self.assertEqual(self.count_rects(ph, W, H)[0], want)
+
+    def test_portrait_with_days_uses_two_rows(self):
+        ph = {'mode': 'count', 'year': 2027, 'left': 12 * 86400 + 3 * 3600 + 14 * 60 + 15, 'pop': 0}
+        _, portrait = self.count_rects(ph, 130, 284)
+        _, landscape = self.count_rects(ph, 284, 130)
+        gold = lambda rec: sorted({round(c[1]) for c in rec.calls if c[4:] == (255, 195, 55)})
+        rows = gold(portrait)
+        self.assertGreater(max(rows) - min(rows), 7 * 2.9, 'two rows of digits are taller than one')
+        self.assertLess(max(gold(landscape)) - min(gold(landscape)), 7 * 4)
+
+    def test_portrait_without_days_stays_on_one_row(self):
+        ph = {'mode': 'count', 'year': 2027, 'left': 3 * 3600 + 14 * 60 + 15, 'pop': 0}
+        _, rec = self.count_rects(ph, 130, 284)
+        ys = sorted({round(c[1]) for c in rec.calls if c[4:] == (255, 195, 55)})
+        self.assertLess(max(ys) - min(ys), 7 * 3)
+
+
 class CanvasTests(unittest.TestCase):
     def test_tiny_sizes_render(self):
         for cols, rows in ((1, 1), (10, 5), (3, 40), (300, 2)):

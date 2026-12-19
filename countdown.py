@@ -154,8 +154,15 @@ def draw_scene(g, W, H, city, ph, t, confetti):
                 continue
             g.rect(bx + w['x'] * W, by + w['y'] * H, max(1, 0.006 * W), max(1, 0.012 * H), (150, 110, 50))
     if ph['mode'] == 'count':
-        draw_text(g, count_text(ph['left']), W / 2, H * 0.36, W * 0.8, H * 0.3, 1, (255, 195, 55))
-        draw_text(g, str(ph['year']), W / 2, H * 0.6, W * 0.3, H * 0.1, 1, (200, 205, 230))
+        parts = count_text(ph['left']).split(':')
+        if W < H and len(parts) == 4:
+            # Portrait screen with days showing: two rows (days:hours over minutes:seconds) so the digits stay big.
+            draw_text(g, ':'.join(parts[:2]), W / 2, H * 0.3, W * 0.8, H * 0.14, 1, (255, 195, 55))
+            draw_text(g, ':'.join(parts[2:]), W / 2, H * 0.42, W * 0.8, H * 0.14, 1, (255, 195, 55))
+            draw_text(g, str(ph['year']), W / 2, H * 0.58, W * 0.3, H * 0.1, 1, (200, 205, 230))
+        else:
+            draw_text(g, ':'.join(parts), W / 2, H * 0.36, W * 0.8, H * 0.3, 1, (255, 195, 55))
+            draw_text(g, str(ph['year']), W / 2, H * 0.6, W * 0.3, H * 0.1, 1, (200, 205, 230))
     elif ph['mode'] == 'final':
         pop = 1 + 0.35 * ph['pop'] ** 3
         heat = 0.5 + 0.5 * ph['pop']
