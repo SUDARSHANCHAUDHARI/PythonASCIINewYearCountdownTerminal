@@ -24,7 +24,10 @@ git clone https://github.com/SUDARSHANCHAUDHARI/PythonASCIINewYearCountdownTermi
 cd PythonASCIINewYearCountdownTerminal
 python3 countdown.py
 python3 countdown.py --t 15     # start 15 seconds before midnight
+python3 countdown.py --frame    # print one plain-text frame and exit
 ```
+
+Tip: a wide terminal (150 columns or more) gives bigger, clearer digits.
 
 ## Keys
 
