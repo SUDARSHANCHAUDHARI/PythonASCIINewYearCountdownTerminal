@@ -25,6 +25,7 @@ cd PythonASCIINewYearCountdownTerminal
 python3 countdown.py
 python3 countdown.py --t 15     # start 15 seconds before midnight
 python3 countdown.py --frame    # print one plain-text frame and exit
+python3 countdown.py --version
 ```
 
 Tip: a wide terminal (150 columns or more) gives bigger, clearer digits.
@@ -33,12 +34,29 @@ Tip: a wide terminal (150 columns or more) gives bigger, clearer digits.
 
 - `T` jump to 15 seconds before midnight
 - `Space` pause
-- `Q` or `Esc` quit
+- `Q`, `Esc` or `Ctrl-C` quit
+
+Arrow keys and other keys do nothing. Resize the window any time; the picture follows.
 
 ## Requirements
 
-- Python 3, standard library only. Nothing to install.
-- A terminal with truecolor (24-bit) support, such as iTerm2, Kitty, WezTerm or Windows Terminal.
+- Python 3.9 or newer (tested on 3.9, 3.11 and 3.15), standard library only. Nothing to install.
+- A real terminal on stdin and stdout. Piped or redirected output stops with an error; use `--frame` for that.
+- A terminal with truecolor (24-bit) support, such as iTerm2, Kitty, WezTerm or Windows Terminal. The default macOS Terminal.app has no truecolor, so the colours look wrong there.
+
+## Exit codes
+
+- `0` quit with `Q`, `Esc` or `Ctrl-C`, or `--frame` printed
+- `2` bad arguments, or not running in a terminal
+- `143` / `129` stopped by `SIGTERM` / `SIGHUP`. The terminal is put back first.
+
+## Tests
+
+```sh
+python3 -m unittest -v
+```
+
+They cover the midnight boundary, time zones and daylight saving, key handling and a real pseudo-terminal run. No network needed.
 
 ## License
 
