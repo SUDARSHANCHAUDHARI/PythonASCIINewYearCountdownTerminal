@@ -1,5 +1,7 @@
 # PythonASCIINewYearCountdownTerminal
 
+**Project page:** https://newyearcountdown.py.sudarshantechlabs.com
+
 ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3](https://img.shields.io/badge/python-3-blue) ![Terminal](https://img.shields.io/badge/platform-terminal-black)
 
 > A New Year countdown drawn in coloured ASCII letters in your terminal. Giant digits tick down to midnight under a starry city sky, and at zero the year rolls over in a burst of confetti.
