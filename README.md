@@ -8,6 +8,13 @@
 
 PythonASCIINewYearCountdownTerminal is the terminal twin of [ThreeJSASCIINewYearCountdown](https://github.com/SUDARSHANCHAUDHARI/ThreeJSASCIINewYearCountdown). It counts down to the next 1 January at midnight in your local time, with big block digits over a night skyline, a one-number-at-a-time final ten seconds, and "HAPPY NEW YEAR" with confetti at zero.
 
+## Screenshots
+
+![PythonASCIINewYearCountdownTerminal screenshot 1](screenshots/screenshot-1.jpg)
+![PythonASCIINewYearCountdownTerminal screenshot 2](screenshots/screenshot-2.jpg)
+![PythonASCIINewYearCountdownTerminal screenshot 3](screenshots/screenshot-3.jpg)
+![PythonASCIINewYearCountdownTerminal screenshot 4](screenshots/screenshot-4.jpg)
+
 ## Overview
 
 One Python file, standard library only. Each frame is drawn with 24-bit ANSI colour, one letter per terminal cell, picked by brightness from the same 17-step ramp as the three.js version.
